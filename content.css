@@ -1,0 +1,206 @@
+/* YouTube Bulk Hide - content styles
+   Scoped with .ytbh- prefix so we don't clash with YouTube's own classes. */
+
+/* Checkbox overlay on each video tile — hidden by default, fades in on hover */
+.ytbh-checkbox-wrap {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: rgba(15, 15, 15, 0.85);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 2px solid rgba(255, 59, 59, 0.85);
+  opacity: 0;
+  transition: opacity 140ms ease, transform 120ms ease, background 120ms ease, border-color 120ms ease;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* Show on: hovering the tile, hovering the box itself, or when checked */
+ytd-rich-item-renderer:hover .ytbh-checkbox-wrap,
+.ytbh-checkbox-wrap:hover,
+.ytbh-checkbox-wrap:has(.ytbh-checkbox:checked) {
+  opacity: 1;
+}
+
+.ytbh-checkbox-wrap:hover {
+  background: rgba(15, 15, 15, 0.92);
+  transform: scale(1.05);
+}
+
+.ytbh-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border-radius: 4px;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.ytbh-checkbox:checked {
+  background: #ff3b3b;
+  border-color: #ff3b3b;
+}
+
+.ytbh-checkbox:checked::after {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid white;
+  border-bottom: 2px solid white;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+/* Selected tile — subtle red border treatment */
+.ytbh-selected {
+  outline: 2px solid #ff3b3b;
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+
+.ytbh-selected .ytbh-checkbox-wrap {
+  opacity: 1 !important;
+  background: rgba(255, 59, 59, 0.18);
+  border-color: rgba(255, 59, 59, 0.7);
+}
+
+/* Floating toolbar */
+.ytbh-toolbar {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 12px 10px 16px;
+  background: rgba(24, 24, 24, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
+  color: #f3f3f3;
+  font-family: "Roboto", system-ui, sans-serif;
+  font-size: 13px;
+  opacity: 0.55;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.ytbh-toolbar:hover,
+.ytbh-toolbar--active {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.ytbh-toolbar__count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 12px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  min-width: 140px;
+}
+
+.ytbh-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #555;
+  transition: background 200ms ease;
+}
+
+.ytbh-toolbar--active .ytbh-dot {
+  background: #ff3b3b;
+  box-shadow: 0 0 0 4px rgba(255, 59, 59, 0.2);
+}
+
+.ytbh-toolbar__actions {
+  display: flex;
+  gap: 6px;
+}
+
+.ytbh-btn {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 7px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.ytbh-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ytbh-btn--primary {
+  background: #ff3b3b;
+  color: white;
+  font-weight: 500;
+}
+
+.ytbh-btn--primary:hover {
+  background: #ff5252;
+}
+
+.ytbh-toolbar--idle .ytbh-btn--primary {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Off button — smaller and set apart from main actions */
+.ytbh-btn--off {
+  margin-left: 4px;
+  padding: 7px 10px;
+  font-size: 11px;
+  color: #999;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  letter-spacing: 0.04em;
+}
+
+.ytbh-btn--off:hover {
+  color: #f3f3f3;
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Toast */
+.ytbh-toast {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  background: #1f1f1f;
+  color: #f3f3f3;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-family: "Roboto", system-ui, sans-serif;
+  font-size: 13px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transition: opacity 220ms ease, transform 220ms ease;
+  z-index: 10000;
+}
+
+.ytbh-toast--in {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>YouTube Bulk Hide</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="hdr">
+    <div class="hdr__logo">
+      <span class="hdr__slash"></span>
+      <span class="hdr__title">Bulk Hide</span>
+    </div>
+    <label class="toggle">
+      <input type="checkbox" id="enabled" checked>
+      <span class="toggle__track"><span class="toggle__thumb"></span></span>
+    </label>
+  </header>
+
+  <section class="sec">
+    <h2 class="sec__title">Hide rules</h2>
+    <p class="sec__desc">Videos matching any rule are hidden automatically on page load.</p>
+
+    <div class="field">
+      <label for="channels">Channels <span class="field__hint">one per line · matches substring</span></label>
+      <textarea id="channels" placeholder="e.g.&#10;crazy 4 movie&#10;bytemonk" rows="4"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="keywords">Title keywords <span class="field__hint">one per line · matches substring</span></label>
+      <textarea id="keywords" placeholder="e.g.&#10;movie review&#10;shorts compilation" rows="4"></textarea>
+    </div>
+
+    <button class="save-btn" id="save">Save rules</button>
+    <div class="saved" id="saved">Saved</div>
+  </section>
+
+  <section class="sec sec--muted">
+    <h2 class="sec__title">How to use</h2>
+    <ol class="steps">
+      <li>Go to <code>youtube.com/feed/subscriptions</code></li>
+      <li>Hover a video, check the box that appears top-left</li>
+      <li>Click <b>Hide selected</b> on the bottom toolbar — or press <kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd></li>
+    </ol>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

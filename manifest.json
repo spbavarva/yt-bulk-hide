@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Bulk Hide",
+  "version": "1.0.0",
+  "description": "Select and hide multiple videos from your YouTube subscriptions feed at once. Also supports auto-hide rules by channel or keyword.",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["https://www.youtube.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "YouTube Bulk Hide",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/feed/subscriptions*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "hide-selected": {
+      "suggested_key": {
+        "default": "Shift+Alt+H"
+      },
+      "description": "Hide all currently selected videos"
+    }
+  }
+}
